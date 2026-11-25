@@ -28,7 +28,7 @@ def create_project(db: Session, project_data: ProjectCreate, user_id: int):
     db.refresh(new_project)
     return new_project
 
-def update_job(db: Session, project_id: int, project_data: ProjectUpdate, user_id: int):
+def update_project(db: Session, project_id: int, project_data: ProjectUpdate, user_id: int):
     # Filter by both project ID and user_id to enforce ownership
     project = db.query(Project).filter(
         Project.id == project_id,

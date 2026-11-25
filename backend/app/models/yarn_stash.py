@@ -7,7 +7,7 @@ class YarnStash(Base):
 
     id = Column(Integer, primary_key=True, nullable=False)
     user_id = Column(ForeignKey("users.id"), nullable=False)
-    brand = Column(String(255), nulllable=False)
+    brand = Column(String(255), nullable=False)
     colorway = Column(String(100), nullable=False)
     weight_class = Column(String(50), nullable=False)
     fiber_content = Column(String(100), nullable=False)
