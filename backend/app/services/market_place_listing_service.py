@@ -60,7 +60,7 @@ def update_marketplace_listing(db: Session, marketplace_id: int, list_item: Mark
     if not market_listing:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            details="Marketplace listing not found or access denied."
+            detail="Marketplace listing not found or access denied."
         )
 
     update_data = list_item.model_dump(exclude_unset=True)
