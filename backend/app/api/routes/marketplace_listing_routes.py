@@ -34,7 +34,7 @@ def create_listing(
 def update_lisitng(
     marketplace_listing_id: int,
     list_item: MarketplaceListingUpdate,
-    db: Session,
+    db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
     """Update listing"""
