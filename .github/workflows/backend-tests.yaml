@@ -51,4 +51,4 @@ jobs:
           SECRET_KEY: ci-test-secret-key
           ALGORITHM: HS256
           ACCESS_TOKEN_EXPIRE_MINUTES: 60
-        run: pytest
+        run: python -m pytest
