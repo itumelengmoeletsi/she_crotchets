@@ -3,12 +3,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.database.database import engine, Base
 
 # import routers
-from backend.app.api.routes import user_routes
-from backend.app.api.routes import project_routes
-from backend.app.api.routes import project_log_routes
-from backend.app.api.routes import marketplace_listing_routes
-from backend.app.api.routes import museum_listing_routes
-from backend.app.api.routes import yarn_stash_routes
+from app.api.routes import user_routes
+from app.api.routes import project_routes
+from app.api.routes import project_log_routes
+from app.api.routes import marketplace_listing_routes
+from app.api.routes import museum_listing_routes
+from app.api.routes import yarn_stash_routes
 
 app = FastAPI(title = "She Crochets API", version = "1.0.0")
 
