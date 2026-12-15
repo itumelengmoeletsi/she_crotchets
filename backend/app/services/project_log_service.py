@@ -1,10 +1,10 @@
 from fastapi import HTTPException, status
 from sqlalchemy.orm import Session
-from backend.app.models.project_log import ProjectLog
+from app.models.project_log import ProjectLog
 from app.models.projects import Project
-from backend.app.schemas.project_log_schema import ProjectLogsCreate, ProjectLogsUpdate
+from app.schemas.project_log_schema import ProjectLogCreate, ProjectLogUpdate
 
-def create_project_log(db: Session, log_data: ProjectLogsCreate, project_id: int, user_id: int):
+def create_project_log(db: Session, log_data: ProjectLogCreate, project_id: int, user_id: int):
     # 1. Verify the parent project exists and belongs to the user
     project = db.query(Project).filter(
         Project.id == project_id,
@@ -36,7 +36,7 @@ def create_project_log(db: Session, log_data: ProjectLogsCreate, project_id: int
     db.refresh(new_log)
     return new_log
 
-def update_project_log(db: Session, log_id: int, log_data: ProjectLogsUpdate, user_id: int):
+def update_project_log(db: Session, log_id: int, log_data: ProjectLogUpdate, user_id: int):
     # Join with Project to ensure the log belongs to a project owned by user_id
     log = (
         db.query(ProjectLog)
