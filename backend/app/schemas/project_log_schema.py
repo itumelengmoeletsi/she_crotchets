@@ -6,7 +6,7 @@ class ProjectLogBase(BaseModel):
     row_number: int
     photo_url: str = Field(..., max_length=500)
 
-class ProjectLogCreate(ProjectLogsBase):
+class ProjectLogCreate(ProjectLogBase):
     pass
 
 class ProjectLogUpdate(BaseModel):
@@ -14,7 +14,7 @@ class ProjectLogUpdate(BaseModel):
     note_text: Optional[str] = Field(None, max_length=255)
     photo_url: Optional[str] = Field(..., max_length=500)
 
-class ProjectLogResponse(ProjectLogsBase):
+class ProjectLogResponse(ProjectLogBase):
     id: int
     project_id: int
     note_text: Optional[str] = None
