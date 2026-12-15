@@ -30,9 +30,9 @@ def create_listing(
     except ValueError as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
 
-@router.patch("/{marketplace_listing}", response_model=MarketplaceListingResponse, status_code=200)
+@router.patch("/{marketplace_listing_id}", response_model=MarketplaceListingResponse, status_code=200)
 def update_lisitng(
-    marketplace_id: int,
+    marketplace_listing_id: int,
     list_item: MarketplaceListingUpdate,
     db: Session,
     current_user: User = Depends(get_current_user)
@@ -42,7 +42,7 @@ def update_lisitng(
     try:
         return market_place_listing_service.update_marketplace_listing(
             db=db,
-            marketplace_id=marketplace_id,
+            marketplace_id=marketplace_listing_id,
             list_item=list_item,
             user_id=current_user.id,
         )
