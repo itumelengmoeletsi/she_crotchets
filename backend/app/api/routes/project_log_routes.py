@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.database.database import get_db
-from backend.app.schemas.project_log_schema import (ProjectLogCreate, ProjectLogResponse, ProjectLogUpdate)
+from app.schemas.project_log_schema import (ProjectLogCreate, ProjectLogResponse, ProjectLogUpdate)
 from app.services import project_log_service
 from app.models.users import User
 from app.api.deps import get_current_user
