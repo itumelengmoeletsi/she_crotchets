@@ -43,7 +43,7 @@ def update_lisitng(
         return market_place_listing_service.update_marketplace_listing(
             db=db,
             marketplace_id=marketplace_id,
-            list_item=list=list_item,
+            list_item=list_item,
             user_id=current_user.id,
         )
     except ValueError as e:
