@@ -10,7 +10,6 @@ def create_museum_listing(db: Session, listing: MuseumListingCreate, project_id:
         Project.id == project_id,
         Project.user_id == user_id
     ).first()
-
     if not project:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
