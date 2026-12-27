@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:frontend/features/projects/data/models/project_model.dart';
 import 'package:frontend/features/projects/presentation/cubit/project_cubit.dart';
 import 'package:frontend/features/projects/presentation/cubit/project_state.dart';
-import 'package:material_ui/material_ui.dart';
 
 class CreateProjectPage extends StatefulWidget {
   const CreateProjectPage({super.key});
@@ -16,13 +15,15 @@ class _CreateProjectPageState extends State<CreateProjectPage> {
   final _formKey = GlobalKey<FormState>();
   final _titleController = TextEditingController();
   final _hookSizeController = TextEditingController();
-  final _rowCountController = TextEditingController(text: '0');
+  final _currentRowController = TextEditingController(text: '0');
+  final _targetRowController = TextEditingController(text: '0');
 
   @override 
   void dispose() {
     _titleController.dispose();
     _hookSizeController.dispose();
-    _rowCountController.dispose();
+    _currentRowController.dispose();
+    _targetRowController.dispose();
     super.dispose();
   }
   
@@ -33,8 +34,9 @@ class _CreateProjectPageState extends State<CreateProjectPage> {
       id: 0, 
       title: _titleController.text.trim(), 
       status: 'open', 
-      rowCount: int.tryParse(_rowCountController.text.trim()) ?? 0, 
-      hookSize: double.tryParse(_hookSizeController.text.trim()) ?? 0.0, 
+      currentRow: int.tryParse(_currentRowController.text.trim()) ?? 0, 
+      targetRow: int.tryParse(_targetRowController.text.trim()) ?? 0,   
+      hookSize: _hookSizeController.text.trim(), 
       timerSeconds: 0, 
       userId: 0,
     );
@@ -70,25 +72,43 @@ class _CreateProjectPageState extends State<CreateProjectPage> {
                 }
               ),
 
+              const SizedBox(height: 16),
+
               // hook size
               TextFormField(
                 controller: _hookSizeController,
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
                 decoration: InputDecoration(
-                  hintText: '3.2 nm',
+                  hintText: '3.2 mm',
                   labelText: 'Hook Size',
                 ),
               ),
 
+              const SizedBox(height: 16),
+
               // row count 
               TextFormField(
-                controller: _rowCountController,
+                controller: _currentRowController,
                 keyboardType: TextInputType.number,
                 decoration: InputDecoration(
                   hintText: '64',
-                  labelText: 'Row Count'
+                  labelText: 'Current Row Count'
                 ),
               ),
+
+              const SizedBox(height: 16),
+
+              // target row
+              TextFormField(
+                controller: _targetRowController,
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(
+                  hintText: '128',
+                  labelText: 'Target Row'
+                )
+              ),
+
+              const SizedBox(height: 8),
 
               // Buttons
               BlocConsumer<ProjectCubit, ProjectState>(
@@ -110,14 +130,14 @@ class _CreateProjectPageState extends State<CreateProjectPage> {
                 }, 
                 listener: (context, state) {
                   if (state is ProjectCreated) {
-                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Project "${state.project.title} created!')));
+                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Project "${state.project.title}" created!')));
                   }
 
                   if (state is ProjectError) {
                     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(state.message)));
                   }
                 }
-              )
+              ),
             ],
           ),
         ),

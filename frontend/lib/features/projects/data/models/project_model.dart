@@ -5,7 +5,8 @@ class ProjectModel extends Project {
     required super.id,
     required super.title,
     required super.status,
-    required super.rowCount,
+    required super.currentRow,
+    required super.targetRow,
     required super.hookSize,
     required super.timerSeconds, 
     required super.userId
@@ -16,8 +17,9 @@ class ProjectModel extends Project {
       id: json['id'],
       title: json['title'],
       status: json['status'],
-      rowCount: json['row_count'],
-      hookSize: (json['hook_size'] as num?)!.toDouble(),
+      currentRow: json['current_row'],
+      targetRow: json['target_row'],
+      hookSize: (json['hook_size']),
       timerSeconds: json['timer_seconds'],
       userId: json['user_id']
     );
@@ -27,7 +29,8 @@ class ProjectModel extends Project {
     return {
       'title': title,
       'status': status,
-      'row_count': rowCount,
+      'current_row': currentRow,
+      'target_row': targetRow,
       'hook_size': hookSize,
       'timer_seconds': timerSeconds
     };

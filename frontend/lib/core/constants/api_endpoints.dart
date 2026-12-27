@@ -1,3 +1,3 @@
 class ApiEndpoints {
-  static const String projects = '/projects';
+  static const String projects = 'api/projects/';
 }

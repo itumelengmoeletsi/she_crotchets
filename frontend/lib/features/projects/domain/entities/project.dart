@@ -4,8 +4,9 @@ class Project extends Equatable {
   final int id;
   final String title;
   final String status;
-  final int rowCount;
-  final double hookSize;
+  final int currentRow;
+  final int targetRow;
+  final String hookSize;
   final int? timerSeconds;
   final int userId;
 
@@ -13,7 +14,8 @@ class Project extends Equatable {
     required this.id,
     required this.title,
     required this.status,
-    required this.rowCount,
+    required this.currentRow,
+    required this.targetRow,
     required this.hookSize,
     this.timerSeconds,
     required this.userId
@@ -23,7 +25,8 @@ class Project extends Equatable {
     id,
     title,
     status,
-    rowCount,
+    currentRow,
+    targetRow,
     hookSize,
     timerSeconds,
     userId
