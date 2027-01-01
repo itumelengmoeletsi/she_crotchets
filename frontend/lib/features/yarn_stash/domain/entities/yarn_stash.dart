@@ -6,7 +6,7 @@ class YarnStash extends Equatable {
   final String brand;
   final String colorway;
   final String weightClass;
-  final String fiberContent;
+  final String fibreContent;
   final int skeinCount;
 
   const YarnStash ({
@@ -15,7 +15,7 @@ class YarnStash extends Equatable {
     required this.brand,
     required this.colorway,
     required this.weightClass,
-    required this.fiberContent,
+    required this.fibreContent,
     required this.skeinCount
   });
 
@@ -25,7 +25,7 @@ class YarnStash extends Equatable {
     brand,
     colorway,
     weightClass,
-    fiberContent,
+    fibreContent,
     skeinCount
   ];
 }

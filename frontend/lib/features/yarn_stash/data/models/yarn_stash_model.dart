@@ -7,7 +7,7 @@ class YarnStashModel extends YarnStash {
     required super.brand,
     required super.colorway,
     required super.weightClass,
-    required super.fiberContent,
+    required super.fibreContent,
     required super.skeinCount,
   });
 
@@ -16,9 +16,9 @@ class YarnStashModel extends YarnStash {
       id: json['id'],
       userId: json['user_id'],
       brand: json['brand'],
-      colorway: json['color_way'],
+      colorway: json['colorway'],
       weightClass: json['weight_class'],
-      fiberContent: json['fiber_content'],
+      fibreContent: json['fibre_content'],
       skeinCount: json['skein_count'],
     );
   } 
@@ -28,7 +28,7 @@ class YarnStashModel extends YarnStash {
       'brand': brand,
       'colorway': colorway,
       'weight_class': weightClass,
-      'fiber_content': fiberContent,
+      'fibre_content': fibreContent,
       'skein_count': skeinCount,
     };
   }

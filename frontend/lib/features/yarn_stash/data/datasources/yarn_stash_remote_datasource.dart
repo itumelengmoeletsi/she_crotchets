@@ -7,7 +7,7 @@ class YarnStashRemoteDatasource {
   const YarnStashRemoteDatasource(this.apiClient);
 
   Future<YarnStashModel> createStash(Map<String, dynamic> payload) async {
-    final response = await apiClient.client.post(ApiEndpoints.projects, data: payload);
+    final response = await apiClient.client.post(ApiEndpoints.yarnStash, data: payload);
 
     return YarnStashModel.fromJson(response.data);
   }
