@@ -18,16 +18,17 @@ def get_db() -> Generator[Session, None, None]:
 
 def get_current_user(
         db: Session = Depends(get_db),
-        token: str = Depends(oauth2_scheme)
+        # token: str = Depends(oauth2_scheme)
 ) -> User:
     # replace this stub once jwt decoder is wired up
-    user_id = decode_access_token(token)
-    user = db.query(User).filter(User.id == user_id).first()
+    # user_id = decode_access_token(token)
+    user = db.query(User).filter(User.id == 1).first()
+    # user = db.query(User).filter(User.id == user_id).first()
 
     if not user:
         raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Could not validate credentials"
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Dev user  (id=1) not found in database"
         )
 
     return user

@@ -14,7 +14,7 @@ def create_access_token(user_id: int) -> str:
 
 def decode_access_token(token: str) -> Optional[int]:
     try:
-        payload = jwt.decode(token, settings.SECRET_KEY, algorithm=[settings.ALGORITHM])
+        payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])
         user_id = payload.get("sub")
         if user_id is None: 
             return None
