@@ -10,6 +10,6 @@ class YarnStash(Base):
     brand = Column(String(255), nullable=False)
     colorway = Column(String(100), nullable=False)
     weight_class = Column(String(50), nullable=False)
-    fiber_content = Column(String(100), nullable=False)
+    fibre_content = Column(String(100), nullable=False)
     skein_count = Column(Integer, nullable=False, default=1)
     created_at = Column(DateTime(timezone=True), server_default=func.now())

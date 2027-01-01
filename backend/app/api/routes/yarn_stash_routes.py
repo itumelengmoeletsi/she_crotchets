@@ -23,7 +23,7 @@ def create_stash(
     try:
         return yarn_stash_service.create_yarn_stash(
             db=db,
-            stash_data=stash,
+            stash=stash,
             user_id=current_user.id
         )
     except ValueError as e:
@@ -42,7 +42,7 @@ def update_stash(
         return yarn_stash_service.update_yarn_stash(
             db=db,
             stash_id=stash_id,
-            stash_data=stash,
+            stash=stash,
             user_id=current_user.id
         )
     except ValueError as e: 
